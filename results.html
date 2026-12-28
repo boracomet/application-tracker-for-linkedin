@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Application Tracker</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="results.css" />
+</head>
+<body>
+<div id="boot-empty" class="empty-boot">
+  <p class="empty-title">No saved scan yet</p>
+  <p>Click the extension icon and press “Open the scanner”.</p>
+</div>
+<div class="wrap panel-hidden" id="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="kicker">LinkedIn application log <span class="dot" aria-hidden="true"></span> <span id="kicker-range">—</span> <span class="dot" aria-hidden="true"></span> <span id="kicker-scraped">—</span></p>
+        <h1><span class="hero-num" id="hero-total">0</span> applications sent</h1>
+        <p class="lede"><strong id="hero-companies">0</strong> companies. <strong id="hero-viewed">0</strong> applications were viewed, <strong id="hero-cv">0</strong> had your resume downloaded.</p>
+      </div>
+      <div class="hero-art" id="hero-art" hidden></div>
+    </div>
+    <div class="hero-stats">
+      <div class="unseen-box">
+        <div class="lbl">Never viewed</div>
+        <div class="num" id="unseen-box-num">0</div>
+        <div class="sub" id="unseen-box-sub">of 0 applications</div>
+      </div>
+      <div class="seal">
+        <div class="lbl">View rate</div>
+        <div class="num" id="seal-rate">0%</div>
+        <div class="sub" id="seal-sub">Resume downloads included</div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="note" aria-labelledby="note-title">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6M12 7.5v.1M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"/></svg>
+    <div>
+      <h2 id="note-title">Don’t give up yet, LinkedIn doesn’t see everything</h2>
+      <p>These numbers only cover views and resume downloads on LinkedIn. Companies may use other hiring tools, reply to you by email, or download your resume without LinkedIn telling you.</p>
+    </div>
+  </aside>
+
+  <section class="panel" aria-labelledby="summary-title">
+    <div class="panel-head">
+      <h2 id="summary-title">Summary</h2>
+      <p>Applications, views and resume downloads.</p>
+    </div>
+    <div class="funnel">
+      <article class="step">
+        <div class="k">Total applications</div>
+        <div class="n" id="fn-total">0</div>
+        <div class="track"><div class="fill" data-bar="total"></div></div>
+        <div class="s">all of them</div>
+      </article>
+      <article class="step viewed">
+        <div class="k">Viewed</div>
+        <div class="n" id="fn-viewed">0</div>
+        <div class="track"><div class="fill" data-bar="viewed"></div></div>
+        <div class="s" id="fn-viewed-p">0%</div>
+        <p class="step-note">Resume downloads included</p>
+      </article>
+      <article class="step cv">
+        <div class="k">Resume downloaded</div>
+        <div class="n" id="fn-cv">0</div>
+        <div class="track"><div class="fill" data-bar="cv"></div></div>
+        <div class="s" id="fn-cv-p">0%</div>
+        <p class="step-note">Out of the viewed ones</p>
+      </article>
+      <article class="step repost">
+        <div class="k">Reposted without a view</div>
+        <div class="n" id="fn-repost">0</div>
+        <div class="track"><div class="fill" data-bar="repost"></div></div>
+        <div class="s" id="fn-repost-p">0%</div>
+        <p class="step-note">Out of the ones not viewed</p>
+      </article>
+    </div>
+    <div class="mix-block">
+      <h3 class="mix-title" id="mix-title">Workplace type</h3>
+      <div class="mix" id="mix"></div>
+    </div>
+  </section>
+
+  <section class="panel festive-panel" id="festive-panel" aria-labelledby="festive-title" hidden>
+    <div class="festive-tree" id="festive-tree"></div>
+    <div>
+      <h2 id="festive-title">Your LinkedIn job tree</h2>
+      <p class="festive-lede">Companies hung the ornaments this year. You grew the branches.</p>
+      <dl class="festive-list">
+        <div><dt><span class="tag seen">Seen</span></dt><dd><strong id="ft-seen">0</strong> Just browsing, thanks.</dd></div>
+        <div><dt><span class="tag cv">Resume downloaded</span></dt><dd><strong id="ft-cv">0</strong> Your resume now lives in “New folder (2)”.</dd></div>
+        <div><dt><span class="tag wait">We’ll be in touch</span></dt><dd><strong id="ft-wait">0</strong> Not viewed on LinkedIn yet. They never said which year.</dd></div>
+        <div><dt><span class="tag again">Still in review</span></dt><dd><strong id="ft-again">0</strong> Reposted without a view. Same ornament, new box.</dd></div>
+      </dl>
+      <p class="festive-wish">Here’s to more replies and fewer interview rounds.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="timeline-title">
+    <div class="panel-head">
+      <h2 id="timeline-title">When you applied and how many were viewed</h2>
+      <p id="timeline-note"></p>
+    </div>
+    <div id="timeline"></div>
+  </section>
+
+  <section class="panel duo" aria-label="How companies responded">
+    <div>
+      <h2>Viewed you the most</h2>
+      <p class="duo-note">Companies that viewed the most of your applications on LinkedIn.</p>
+      <div class="rank" id="rank-seen"></div>
+    </div>
+    <div>
+      <h2>Never viewed you</h2>
+      <p class="duo-note">Two or more applications and none viewed on LinkedIn.</p>
+      <div class="rank" id="rank-silent"></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="top-title">
+    <div class="panel-head">
+      <h2 id="top-title">Companies you applied to most</h2>
+      <p>Click a card to open that company in the archive.</p>
+    </div>
+    <div class="tops" id="tops"></div>
+  </section>
+
+  <section class="panel" id="archive" aria-labelledby="archive-title">
+    <div class="panel-head archive-head">
+      <div class="archive-heading">
+        <h2 id="archive-title">Archive</h2>
+        <p>Grouped by company.</p>
+      </div>
+      <details class="export-menu">
+        <summary>Download</summary>
+        <div class="export-menu-panel" role="group" aria-label="Download the archive">
+          <button type="button" class="btn-json" id="btn-json">JSON</button>
+          <button type="button" class="btn-json" id="btn-html">HTML report</button>
+          <button type="button" class="btn-json" id="btn-pdf">Summary as PDF</button>
+        </div>
+      </details>
+    </div>
+    <div class="tabs" id="main-tabs" role="tablist" aria-label="Archive views">
+      <button class="tab active" id="tab-companies" role="tab" aria-selected="true" aria-controls="view-companies" data-view="companies" type="button" tabindex="0">Companies</button>
+      <button class="tab" id="tab-gallery" role="tab" aria-selected="false" aria-controls="view-gallery" data-view="gallery" type="button" tabindex="-1">Logo view</button>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <label class="visually-hidden" for="q">Search company or job title</label>
+      <input type="search" id="q" placeholder="Search company or job title…" autocomplete="off" aria-label="Search company or job title" />
+      <select id="sort" aria-label="Sort">
+        <option value="count-desc">Most applications</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="name-asc">Company A→Z</option>
+        <option value="viewed-first">Viewed first</option>
+      </select>
+      <div class="chip-filters">
+        <button type="button" class="chip" data-filter="viewed" aria-pressed="false">Viewed</button>
+        <button type="button" class="chip" data-filter="cv" aria-pressed="false">Resume downloaded</button>
+        <button type="button" class="chip" data-filter="repost" aria-pressed="false">Reposted</button>
+        <button type="button" class="chip" data-filter="repost-nv" aria-pressed="false">Reposted without a view</button>
+      </div>
+      <div class="meta-line" id="result-meta" aria-live="polite">—</div>
+    </div>
+    <div id="view-companies" class="company-list" role="tabpanel" aria-labelledby="tab-companies"></div>
+    <div id="view-gallery" class="gallery panel-hidden" role="tabpanel" aria-labelledby="tab-gallery"></div>
+  </section>
+
+  <footer class="colophon">
+    <div>Scanned: <span id="ft-scraped">—</span></div>
+    <div><span id="ft-count">0</span> applications · filters work offline</div>
+    <div class="credit-block">
+      <div class="credit-name">Open source, not affiliated with LinkedIn</div>
+      <div class="credit-links">
+        <a href="https://github.com/boracomet/application-tracker-for-linkedin" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </div>
+  </footer>
+</div>
+<div id="print-root" class="print-root" hidden></div>
+<script src="festive.js"></script>
+<script src="status.js"></script>
+<script src="url-allow.js"></script>
+<script src="export-html.js"></script>
+<script src="results.js"></script>
+</body>
+</html>

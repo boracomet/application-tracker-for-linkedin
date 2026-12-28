@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Application Tracker</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h1>Application Tracker</h1>
+  <p class="lede" id="lede"></p>
+  <p class="hint" id="hint"></p>
+  <button type="button" id="btn-start"></button>
+  <button type="button" id="btn-results" class="btn-secondary" hidden></button>
+  <p class="report-label" id="report-label" hidden></p>
+  <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+  <button type="button" id="btn-diag" class="btn-link" hidden>Copy the fast scan report</button>
+  <p class="credit">
+    Open source, not affiliated with LinkedIn ·
+    <a href="https://github.com/boracomet/application-tracker-for-linkedin" target="_blank" rel="noopener noreferrer">Source code</a>
+  </p>
+  <script src="popup.js"></script>
+</body>
+</html>
